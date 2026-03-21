@@ -1,0 +1,147 @@
+:host {
+  display: block;
+  --trk-page: #0b0d12;
+  --trk-panel: #141821;
+  --trk-panel-2: #191f2b;
+  --trk-surface: #1c2331;
+  --trk-surface-2: #202838;
+  --trk-border: rgba(255, 255, 255, 0.08);
+ 
+  --trk-text: #fcfcfc;
+  --trk-text-soft: #9a9a9a;
+ 
+  --trk-primary: #ed1c24;
+  --trk-primary-dark: #c3171e;
+  --trk-primary-soft: #f16d71;
+  --trk-primary-soft-2: #f9bdbf;
+  --trk-primary-pale: #fde4e5;
+ 
+  --trk-neutral-50: #fcfcfc;
+  --trk-neutral-100: #f9f9f9;
+  --trk-neutral-300: #e0e0e0;
+  --trk-neutral-500: #9a9a9a;
+  --trk-neutral-700: #4f4f4f;
+ 
+  --trk-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  --trk-radius-xl: 24px;
+  --trk-radius-lg: 18px;
+  --trk-radius-md: 14px;
+  --trk-radius-sm: 10px;
+}
+ 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+ 
+/* Fondo General */
+.tracking-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(237, 28, 36, 0.16), transparent 18%),
+    radial-gradient(circle at top left, rgba(249, 189, 191, 0.08), transparent 20%),
+    linear-gradient(180deg, #0a0c11 0%, var(--trk-page) 100%);
+  color: var(--trk-text);
+  font-family: "Bosch Sans", "Segoe UI", Arial, sans-serif;
+}
+ 
+/* Tarjetas KPI */
+.kpi-card {
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(28, 35, 49, 0.95) 0%, rgba(20, 24, 33, 0.98) 100%);
+  border: 1px solid var(--trk-border);
+  border-radius: var(--trk-radius-lg);
+  box-shadow: var(--trk-shadow);
+  transition: transform 0.2s ease-in-out;
+}
+
+.kpi-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(241, 109, 113, 0.25);
+}
+ 
+.kpi-card__label {
+  display: block;
+  color: var(--trk-text-soft);
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+ 
+.kpi-card__value {
+  display: block;
+  font-size: 3rem; /* Tamaño grande para los números */
+  line-height: 1;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* =========================================
+   BOTONES DE ACCIÓN (Estilo Dark Theme)
+   ========================================= */
+.btn-action-primary, .btn-action-secondary {
+  border: none;
+  border-radius: var(--trk-radius-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Botón Principal (Rojo) */
+.btn-action-primary {
+  background: linear-gradient(180deg, var(--trk-primary) 0%, var(--trk-primary-dark) 100%);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(195, 23, 30, 0.25);
+}
+
+.btn-action-primary:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(180deg, var(--trk-primary-soft) 0%, var(--trk-primary) 100%);
+  box-shadow: 0 14px 28px rgba(195, 23, 30, 0.35);
+}
+
+/* Botón Secundario (Gris Oscuro) */
+.btn-action-secondary {
+  background: rgba(28, 35, 49, 0.9);
+  border: 1px solid rgba(249, 189, 191, 0.18);
+  color: var(--trk-neutral-100);
+}
+
+.btn-action-secondary:hover {
+  transform: translateY(-3px);
+  border-color: rgba(241, 109, 113, 0.45);
+  background: rgba(35, 43, 59, 1);
+}
+
+/* =========================================
+   NOTIFICACIÓN FLOTANTE (Adaptada al Dark Theme)
+   ========================================= */
+.notification-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 320px;
+  z-index: 1050;
+  animation: slideIn 0.4s ease-out;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(20, 24, 33, 0.98) 0%, rgba(25, 31, 43, 0.98) 100%);
+  border: 1px solid var(--trk-border);
+  border-radius: var(--trk-radius-md);
+  border-left: 4px solid var(--trk-primary); /* Franja roja */
+}
+
+.panel__badge {
+  min-width: 34px;
+  height: 34px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(237, 28, 36, 0.16);
+  color: var(--trk-primary-soft-2);
+  border: 1px solid rgba(241, 109, 113, 0.18);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

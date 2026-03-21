@@ -7,6 +7,7 @@ import { RouterLink, RouterModule } from '@angular/router';
   selector: 'app-dashboard',
   imports: [RouterModule,RouterLink],
   templateUrl: 'dashboard.html',
+  styleUrl: './dashboard.css'
 })
 export class DashboardComponent implements OnInit, OnDestroy {
 
