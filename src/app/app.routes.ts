@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { PalletAssignmentComponent } from './features/pallet-assignment/pallet-assignment';
 
 export const routes: Routes = [
   {
@@ -7,7 +6,8 @@ export const routes: Routes = [
     loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.DashboardComponent),
   },
   {
-    path: 'pallet-assigment',
+    // CORREGIDO: "assignment" en lugar de "assigment"
+    path: 'pallet-assignment',
     loadComponent: () =>
       import('./features/pallet-assignment/pallet-assignment').then(
         (m) => m.PalletAssignmentComponent,
