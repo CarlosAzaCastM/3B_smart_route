@@ -1,1 +1,220 @@
-<p>pallet-assignment works!</p>
+<div class="pa-wrapper">
+  <!-- ══ HEADER ══ -->
+  <div class="pa-header d-flex align-items-center justify-content-between flex-wrap gap-3">
+    <div>
+      <img src="/logo.png" alt="log3b" class="logo" />
+      <h1 class="pa-title mb-0"><i class="bi bi-box-seam me-2"></i>Gestión de Pallets</h1>
+      <p class="pa-subtitle mb-0">Asignación de pallets a unidades disponibles</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <span class="pa-badge badge-pendiente">
+        <i class="bi bi-hourglass-split me-1"></i>
+        {{ pendingPallets.length }} Pendientes
+      </span>
+      <span class="pa-badge badge-asignado">
+        <i class="bi bi-truck me-1"></i>
+        {{ assignedPallets.length }} Asignados
+      </span>
+      <span class="pa-badge badge-vehicles">
+        <i class="bi bi-geo-alt me-1"></i>
+        {{ availableVehicles.length }} Unidades libres
+      </span>
+    </div>
+  </div>
+
+  <!-- ══ ALERT ══ -->
+  <div *ngIf="alert" class="pa-alert" [ngClass]="'pa-alert--' + alert.type" role="alert">
+    <i
+      class="bi me-2"
+      [ngClass]="
+        alert.type === 'success'
+          ? 'bi-check-circle-fill'
+          : alert.type === 'danger'
+            ? 'bi-x-circle-fill'
+            : 'bi-info-circle-fill'
+      "
+    ></i>
+    {{ alert.message }}
+    <button type="button" class="pa-alert-close" (click)="alert = null">&times;</button>
+  </div>
+
+  <!-- ══ LOADING ══ -->
+  <div *ngIf="loading" class="pa-loading">
+    <div class="spinner-border pa-spinner" role="status"></div>
+    <span>Cargando datos...</span>
+  </div>
+
+  <div *ngIf="!loading" class="pa-body">
+    <!-- ══ LEFT: PALLETS PENDIENTES ══ -->
+    <section class="pa-section">
+      <div class="pa-section-header">
+        <h2 class="pa-section-title"><i class="bi bi-inbox me-2"></i>Pallets Pendientes</h2>
+        <span class="pa-count">{{ pendingPallets.length }}</span>
+      </div>
+
+      <div *ngIf="pendingPallets.length === 0" class="pa-empty">
+        <i class="bi bi-check2-all"></i>
+        <p>Todos los pallets están asignados</p>
+      </div>
+
+      <div class="pa-card-list">
+        <div
+          *ngFor="let p of pendingPallets"
+          class="pa-pallet-card"
+          [class.pa-pallet-card--selected]="isSelected(p)"
+          (click)="toggleSelect(p)"
+        >
+          <div class="pa-pallet-card__check">
+            <i class="bi" [ngClass]="isSelected(p) ? 'bi-check-square-fill' : 'bi-square'"></i>
+          </div>
+          <div class="pa-pallet-card__body">
+            <div class="pa-pallet-card__id">{{ p.pallet_id }}</div>
+            <div class="pa-pallet-card__store">
+              <i class="bi bi-shop me-1"></i>{{ p.destino_store_id }}
+            </div>
+            <div class="pa-pallet-card__meta">
+              <span><i class="bi bi-box me-1"></i>{{ p.sku_count }} SKUs</span>
+              <span><i class="bi bi-droplet me-1"></i>{{ p.vol_m3 }} m³</span>
+              <span><i class="bi bi-speedometer2 me-1"></i>{{ p.peso_kg }} kg</span>
+            </div>
+          </div>
+          <div class="pa-pallet-card__status status--{{ p.status.toLowerCase() }}">
+            {{ p.status }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Selección info + selector de vehículo -->
+      <div *ngIf="selectedPallets.length > 0" class="pa-assignment-panel mt-3">
+        <div class="pa-assignment-panel__summary">
+          <span
+            ><strong>{{ selectedPallets.length }}</strong> pallets</span
+          >
+          <span
+            ><strong>{{ totalSelectedPeso | number: '1.0-0' }}</strong> kg</span
+          >
+          <span
+            ><strong>{{ totalSelectedVol | number: '1.1-1' }}</strong> m³</span
+          >
+        </div>
+
+        <div class="d-flex gap-2 mt-2 flex-wrap align-items-end">
+          <div class="flex-fill">
+            <label class="pa-label">Asignar a unidad</label>
+            <select class="pa-select" [(ngModel)]="targetVehicleId">
+              <option value="">— Selecciona unidad —</option>
+              <optgroup *ngFor="let tipo of vehicleTypes" [label]="tipo">
+                <option
+                  *ngFor="let v of vehiclesByType(tipo)"
+                  [value]="v.vehicle_id"
+                  [disabled]="!canFit(v)"
+                >
+                  {{ v.vehicle_id }}
+                  ({{ v.cap_peso_kg }} kg / {{ v.cap_vol_m3 }} m³)
+                  {{ !canFit(v) ? '⚠ Sin cap.' : '' }}
+                </option>
+              </optgroup>
+            </select>
+          </div>
+          <button
+            class="pa-btn pa-btn--primary"
+            [disabled]="!targetVehicleId || saving"
+            (click)="assignPallets()"
+          >
+            <span *ngIf="!saving"><i class="bi bi-truck me-1"></i>Asignar</span>
+            <span *ngIf="saving"
+              ><span class="spinner-border spinner-border-sm me-1"></span>Guardando…</span
+            >
+          </button>
+          <button class="pa-btn pa-btn--ghost" (click)="clearSelection()">Limpiar</button>
+        </div>
+
+        <!-- Capacity warning -->
+        <div *ngIf="targetVehicleId && capacityWarning" class="pa-warning mt-2">
+          <i class="bi bi-exclamation-triangle-fill me-1"></i>{{ capacityWarning }}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ RIGHT: TRUCKS CON ASIGNACIONES ══ -->
+    <section class="pa-section">
+      <div class="pa-section-header">
+        <h2 class="pa-section-title"><i class="bi bi-truck me-2"></i>Unidades con Carga</h2>
+        <span class="pa-count">{{ vehiclesWithPallets.length }}</span>
+      </div>
+
+      <div *ngIf="vehiclesWithPallets.length === 0" class="pa-empty">
+        <i class="bi bi-truck"></i>
+        <p>Ninguna unidad tiene pallets asignados</p>
+      </div>
+
+      <div class="pa-card-list">
+        <div *ngFor="let a of vehiclesWithPallets" class="pa-truck-card">
+          <div class="pa-truck-card__header">
+            <div>
+              <span class="pa-truck-id">{{ a.vehicle_id }}</span>
+              <span class="pa-truck-tipo">{{ vehicleMap[a.vehicle_id]?.tipo }}</span>
+            </div>
+            <button
+              class="pa-btn pa-btn--danger-sm"
+              (click)="unassignAll(a.vehicle_id)"
+              title="Desasignar todos"
+            >
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+
+          <!-- Capacity bar -->
+          <div class="pa-cap-bars">
+            <div class="pa-cap-bar">
+              <div class="pa-cap-bar__labels">
+                <span>Peso</span>
+                <span
+                  >{{ a.totalPeso | number: '1.0-0' }} /
+                  {{ vehicleMap[a.vehicle_id]?.cap_peso_kg | number: '1.0-0' }} kg</span
+                >
+              </div>
+              <div class="pa-cap-bar__track">
+                <div
+                  class="pa-cap-bar__fill"
+                  [ngClass]="getPesoClass(a)"
+                  [style.width.%]="getPesoPercent(a)"
+                ></div>
+              </div>
+            </div>
+            <div class="pa-cap-bar">
+              <div class="pa-cap-bar__labels">
+                <span>Volumen</span>
+                <span
+                  >{{ a.totalVol | number: '1.1-1' }} /
+                  {{ vehicleMap[a.vehicle_id]?.cap_vol_m3 | number: '1.1-1' }} m³</span
+                >
+              </div>
+              <div class="pa-cap-bar__track">
+                <div
+                  class="pa-cap-bar__fill"
+                  [ngClass]="getVolClass(a)"
+                  [style.width.%]="getVolPercent(a)"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pallets list -->
+          <div class="pa-truck-pallets">
+            <div *ngFor="let p of a.pallets" class="pa-truck-pallet">
+              <span class="pa-truck-pallet__id">{{ p.pallet_id }}</span>
+              <span class="pa-truck-pallet__store">{{ p.destino_store_id }}</span>
+              <span class="pa-truck-pallet__kg">{{ p.peso_kg }} kg</span>
+              <button class="pa-btn-icon" (click)="unassignPallet(p)" title="Desasignar">
+                <i class="bi bi-dash-circle"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- /pa-body -->
+</div>
+<!-- /pa-wrapper -->

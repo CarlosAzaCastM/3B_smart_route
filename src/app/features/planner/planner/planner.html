@@ -1,1 +1,74 @@
-<p>planner works!</p>
+<body>
+  <div class="container">
+    <h2>🚚 Ruta del Camión Designado</h2>
+    <div class="status-bar" id="status">Esperando a Google Maps...</div>
+    <div id="map"></div>
+  </div>
+
+  <script>
+    // 1. Configuración de Supabase (Cambiamos el nombre de la variable a 'supabaseClient')
+    const SUPABASE_URL = 'https://TU_PROYECTO.supabase.co';
+    const SUPABASE_KEY = 'TU_ANON_KEY';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let map;
+    let directionsService;
+    let directionsRenderer;
+
+    // 2. Definimos initMap ANTES de cargar el script de Google
+    window.initMap = function () {
+      console.log('Google Maps API cargada correctamente.');
+
+      directionsService = new google.maps.DirectionsService();
+      directionsRenderer = new google.maps.DirectionsRenderer();
+
+      const centroAguascalientes = { lat: 21.8853, lng: -102.2916 };
+      map = new google.maps.Map(document.getElementById('map'), {
+        zoom: 14,
+        center: centroAguascalientes,
+      });
+
+      directionsRenderer.setMap(map);
+      obtenerDatosYDibujar();
+    };
+
+    async function obtenerDatosYDibujar() {
+      // Datos de prueba
+      const paradas = [
+        { direccion: 'Universidad Tecnológica de Aguascalientes' },
+        { direccion: 'Museo Descubre, Aguascalientes' },
+        { direccion: 'Teatro Morelos, Aguascalientes' },
+      ];
+
+      const origen = paradas[0].direccion;
+      const destino = paradas[paradas.length - 1].direccion;
+      const waypoints = paradas.slice(1, -1).map((p) => ({
+        location: p.direccion,
+        stopover: true,
+      }));
+
+      const request = {
+        origin: origen,
+        destination: destino,
+        waypoints: waypoints,
+        travelMode: google.maps.TravelMode.DRIVING,
+      };
+
+      directionsService.route(request, (result, status) => {
+        if (status === 'OK') {
+          directionsRenderer.setDirections(result);
+          document.getElementById('status').innerText = '✅ Ruta trazada con éxito';
+        } else {
+          document.getElementById('status').innerText = '❌ Error: ' + status;
+          console.error('Error en DirectionsService:', status);
+        }
+      });
+    }
+  </script>
+
+  <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCrnxSAacE1dgCNhEW8HzXj5znhOW2oV3s&callback=initMap"
+    async
+    defer
+  ></script>
+</body>

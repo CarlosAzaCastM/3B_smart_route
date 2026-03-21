@@ -1,0 +1,454 @@
+:host {
+  display: block;
+  --trk-page: #0b0d12;
+  --trk-panel: #141821;
+  --trk-panel-2: #191f2b;
+  --trk-surface: #1c2331;
+  --trk-surface-2: #202838;
+  --trk-border: rgba(255, 255, 255, 0.08);
+
+  --trk-text: #fcfcfc;
+  --trk-text-soft: #9a9a9a;
+
+  --trk-primary: #ed1c24;
+  --trk-primary-dark: #c3171e;
+  --trk-primary-soft: #f16d71;
+  --trk-primary-soft-2: #f9bdbf;
+  --trk-primary-pale: #fde4e5;
+
+  --trk-neutral-50: #fcfcfc;
+  --trk-neutral-100: #f9f9f9;
+  --trk-neutral-300: #e0e0e0;
+  --trk-neutral-500: #9a9a9a;
+  --trk-neutral-700: #4f4f4f;
+
+  --trk-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  --trk-radius-xl: 24px;
+  --trk-radius-lg: 18px;
+  --trk-radius-md: 14px;
+  --trk-radius-sm: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ══ CONTENEDOR PRINCIPAL ══ */
+.pa-wrapper {
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top right, rgba(237, 28, 36, 0.16), transparent 18%),
+    radial-gradient(circle at top left, rgba(249, 189, 191, 0.08), transparent 20%),
+    linear-gradient(180deg, #0a0c11 0%, var(--trk-page) 100%);
+  color: var(--trk-text);
+  font-family: 'Bosch Sans', 'Segoe UI', Arial, sans-serif;
+}
+
+/* ══ HEADER ══ */
+.pa-header {
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--trk-border);
+  padding-bottom: 18px;
+}
+
+.pa-title {
+  margin: 6px 0 8px;
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--trk-text);
+}
+
+.pa-subtitle {
+  color: var(--trk-text-soft);
+  font-size: 0.98rem;
+}
+
+/* ══ BADGES (Píldoras) ══ */
+.pa-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.badge-pendiente {
+  background: rgba(249, 189, 191, 0.14);
+  color: var(--trk-primary-soft-2);
+  border-color: rgba(249, 189, 191, 0.18);
+}
+
+.badge-asignado {
+  background: rgba(154, 154, 154, 0.16);
+  color: var(--trk-neutral-300);
+  border-color: rgba(154, 154, 154, 0.22);
+}
+
+.badge-vehicles {
+  background: rgba(28, 35, 49, 0.92);
+  color: var(--trk-neutral-50);
+  border-color: var(--trk-border);
+}
+
+/* ══ ALERTAS Y LOADING ══ */
+.pa-alert {
+  padding: 14px 18px;
+  border-radius: var(--trk-radius-md);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  background: rgba(28, 35, 49, 0.95);
+  border: 1px solid var(--trk-border);
+  box-shadow: var(--trk-shadow);
+}
+.pa-alert--success {
+  border-color: rgba(154, 154, 154, 0.3);
+  color: var(--trk-neutral-100);
+}
+.pa-alert--danger {
+  border-color: rgba(195, 23, 30, 0.34);
+  background: rgba(195, 23, 30, 0.14);
+  color: var(--trk-primary-soft-2);
+}
+.pa-alert-close {
+  background: none;
+  border: none;
+  color: var(--trk-text-soft);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  margin-left: auto;
+}
+.pa-alert-close:hover {
+  color: var(--trk-text);
+}
+.pa-loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--trk-text-soft);
+}
+
+/* ══ LAYOUT (Dos columnas) ══ */
+.pa-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.pa-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.pa-section-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--trk-text);
+}
+
+.pa-count {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--trk-neutral-100);
+  font-weight: 700;
+  border: 1px solid var(--trk-border);
+}
+
+.pa-empty {
+  padding: 42px 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--trk-border);
+  border-radius: var(--trk-radius-lg);
+  color: var(--trk-text-soft);
+}
+.pa-empty i {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  display: block;
+  opacity: 0.5;
+}
+
+/* ══ TARJETAS (Pallets y Trucks) ══ */
+.pa-card-list {
+  display: grid;
+  gap: 12px;
+}
+
+.pa-pallet-card,
+.pa-truck-card,
+.pa-assignment-panel {
+  background: linear-gradient(180deg, rgba(28, 35, 49, 0.95) 0%, rgba(20, 24, 33, 0.98) 100%);
+  border: 1px solid var(--trk-border);
+  border-radius: var(--trk-radius-lg);
+  box-shadow: var(--trk-shadow);
+  transition: 0.2s ease;
+}
+
+.pa-pallet-card {
+  display: flex;
+  padding: 14px 16px;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.pa-pallet-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(241, 109, 113, 0.28);
+}
+
+.pa-pallet-card--selected {
+  border-color: rgba(241, 109, 113, 0.45);
+  background: linear-gradient(180deg, rgba(42, 18, 22, 0.96) 0%, rgba(24, 12, 15, 1) 100%);
+  box-shadow: 0 14px 28px rgba(195, 23, 30, 0.22);
+}
+
+.pa-pallet-card__check {
+  color: var(--trk-primary-soft);
+  font-size: 1.2rem;
+}
+.pa-pallet-card__body {
+  flex-grow: 1;
+}
+.pa-pallet-card__id {
+  font-weight: 700;
+  color: var(--trk-neutral-50);
+  margin-bottom: 2px;
+}
+.pa-pallet-card__store {
+  color: var(--trk-primary-soft);
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+.pa-pallet-card__meta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--trk-text-soft);
+}
+.pa-pallet-card__status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--trk-border);
+}
+
+/* ══ PANEL DE ASIGNACIÓN ══ */
+.pa-assignment-panel {
+  padding: 18px;
+  border: 1px solid rgba(241, 109, 113, 0.28);
+  background: rgba(14, 18, 26, 0.95);
+}
+
+.pa-assignment-panel__summary {
+  display: flex;
+  gap: 16px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--trk-border);
+  border-radius: var(--trk-radius-md);
+  color: var(--trk-text-soft);
+  font-size: 0.9rem;
+}
+.pa-assignment-panel__summary strong {
+  color: var(--trk-neutral-50);
+}
+
+.pa-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--trk-text-soft);
+  margin-bottom: 6px;
+}
+.pa-select {
+  appearance: none;
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(28, 35, 49, 0.9);
+  border: 1px solid var(--trk-border);
+  color: var(--trk-neutral-50);
+  border-radius: var(--trk-radius-md);
+  font-size: 0.95rem;
+  outline: none;
+}
+.pa-select:focus {
+  border-color: var(--trk-primary-soft);
+}
+
+/* ══ BOTONES ══ */
+.pa-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: 0.2s ease;
+}
+.pa-btn--primary {
+  background: linear-gradient(180deg, var(--trk-primary) 0%, var(--trk-primary-dark) 100%);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(195, 23, 30, 0.35);
+}
+.pa-btn--primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: grayscale(50%);
+}
+.pa-btn--ghost {
+  background: transparent;
+  color: var(--trk-text-soft);
+  border-color: var(--trk-border);
+}
+.pa-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--trk-text);
+}
+.pa-btn--danger-sm {
+  background: rgba(195, 23, 30, 0.24);
+  color: #fff;
+  border-color: rgba(195, 23, 30, 0.34);
+  padding: 4px 8px;
+  border-radius: var(--trk-radius-sm);
+  font-size: 0.8rem;
+}
+.pa-btn-icon {
+  background: none;
+  border: none;
+  color: var(--trk-text-soft);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.pa-btn-icon:hover {
+  color: var(--trk-primary);
+  transform: scale(1.1);
+}
+
+.pa-warning {
+  color: var(--trk-primary-soft-2);
+  font-size: 0.85rem;
+}
+
+/* ══ TARJETAS DE CAMIÓN (Derecha) ══ */
+.pa-truck-card {
+  padding: 18px;
+}
+.pa-truck-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.pa-truck-id {
+  display: block;
+  font-weight: 700;
+  color: var(--trk-neutral-50);
+  font-size: 1.05rem;
+}
+.pa-truck-tipo {
+  color: var(--trk-text-soft);
+  font-size: 0.82rem;
+}
+
+/* Barras de Capacidad */
+.pa-cap-bars {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--trk-border);
+  margin-bottom: 14px;
+}
+.pa-cap-bar__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--trk-text-soft);
+  margin-bottom: 6px;
+}
+.pa-cap-bar__track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pa-cap-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+  background: linear-gradient(90deg, var(--trk-primary) 0%, var(--trk-primary-soft) 100%);
+}
+
+.logo {
+  display: inline;
+  margin: auto;
+  width: 200px;
+}
+
+/* Lista de pallets internos */
+.pa-truck-pallets {
+  display: grid;
+  gap: 8px;
+}
+.pa-truck-pallet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--trk-border);
+  border-radius: var(--trk-radius-sm);
+  font-size: 0.85rem;
+}
+.pa-truck-pallet__id {
+  font-weight: 600;
+  color: var(--trk-neutral-100);
+  flex-grow: 1;
+}
+.pa-truck-pallet__store {
+  color: var(--trk-text-soft);
+}
+.pa-truck-pallet__kg {
+  color: var(--trk-primary-soft);
+  font-weight: 600;
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 992px) {
+  .pa-body {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .pa-pallet-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .pa-assignment-panel__summary {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
