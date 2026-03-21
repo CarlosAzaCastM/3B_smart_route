@@ -1,32 +1,15 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { forkJoin, from } from 'rxjs';
 import { LogisticsService } from '../../core/services/logistics.service';
+import { RouterLink, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
-  template: `
-    <div class="p-6">
-      <h1 class="text-2xl font-bold mb-4">Centro de Control Logístico</h1>
-
-      <div class="grid grid-cols-3 gap-4 mb-8">
-        <div class="p-4 bg-white shadow rounded">
-          <h3>Tarimas Pendientes</h3>
-          <p class="text-3xl font-bold text-red-600">{{ pendingPallets }}</p>
-        </div>
-        <div class="p-4 bg-white shadow rounded">
-          <h3>Camiones Disponibles</h3>
-          <p class="text-3xl font-bold text-green-600">{{ availableTrucks }}</p>
-        </div>
-        <div class="p-4 bg-white shadow rounded">
-          <h3>Rutas Activas</h3>
-          <p class="text-3xl font-bold text-blue-600">{{ activeRoutes }}</p>
-        </div>
-      </div>
-    </div>
-  `,
+  imports: [RouterModule,RouterLink],
+  templateUrl: 'dashboard.html',
 })
 export class DashboardComponent implements OnInit, OnDestroy {
-  // Agregamos OnDestroy
+
   pendingPallets = 0;
   availableTrucks = 0;
   activeRoutes = 0;
