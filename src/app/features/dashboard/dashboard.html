@@ -1,57 +1,74 @@
 <div class="tracking-page container-fluid p-4">
-    <div class="tracking-header mb-4 pb-3" style="border-bottom: 1px solid var(--trk-border);">
-<div class="mb-4 pb-4 d-flex justify-content-center align-items-center" style="border-bottom: 1px solid var(--trk-border);">
-        <img src="logo.png" style="height: 55px; width: auto; object-fit: contain;">
-        <h1 class="h3 fw-bold mb-0 ms-3 text-white">Centro de Control Logístico</h1>
+  <div class="tracking-header mb-4 pb-3" style="border-bottom: 1px solid var(--trk-border)">
+    <div
+      class="mb-4 pb-4 d-flex justify-content-center align-items-center"
+      style="border-bottom: 1px solid var(--trk-border)"
+    >
+      <img src="logo.png" style="height: 55px; width: auto; object-fit: contain" />
+      <h1 class="h3 fw-bold mb-0 ms-3 text-white">Centro de Control Logístico</h1>
     </div>
-    </div>
+  </div>
 
-    <div class="row g-4 mb-5">
-        <div class="col-12 col-md-4">
-            <div class="kpi-card h-100 text-center">
-                <span class="kpi-card__label text-uppercase fw-semibold">Tarimas Pendientes</span>
-                <span class="kpi-card__value" style="color: var(--trk-primary);">{{ pendingPallets }}</span>
-            </div>
-        </div>
-
-        <div class="col-12 col-md-4">
-            <div class="kpi-card h-100 text-center">
-                <span class="kpi-card__label text-uppercase fw-semibold">Camiones Disponibles</span>
-                <span class="kpi-card__value" style="color: var(--trk-neutral-50);">{{ availableTrucks }}</span>
-            </div>
-        </div>
-
-        <div class="col-12 col-md-4">
-            <div class="kpi-card h-100 text-center">
-                <span class="kpi-card__label text-uppercase fw-semibold">Rutas Activas</span>
-                <span class="kpi-card__value" style="color: var(--trk-primary-soft);">{{ activeRoutes }}</span>
-            </div>
-        </div>
+  <div class="row g-4 mb-5">
+    <div class="col-12 col-md-4">
+      <div class="kpi-card h-100 text-center">
+        <span class="kpi-card__label text-uppercase fw-semibold">Tarimas Pendientes</span>
+        <span class="kpi-card__value" style="color: var(--trk-primary)">{{ pendingPallets }}</span>
+      </div>
     </div>
 
-    <div class="row g-4 mb-5">
-        <div class="col-12 col-md-6">
-            <button type="button" class="btn-action-primary w-100 py-4 fs-4 shadow-sm fw-bold" routerLink="/pallet-assignment" routerLinkActive="active">
-                📌 Asignar Tarima
-            </button>
-        </div>
-        
-        <div class="col-12 col-md-6">
-            <button type="button" class="btn-action-secondary w-100 py-4 fs-4 shadow-sm fw-bold" routerLink="/tracking" routerLinkActive="active">
-                🗺️ Ver Mapa
-            </button>
-        </div>
+    <div class="col-12 col-md-4">
+      <div class="kpi-card h-100 text-center">
+        <span class="kpi-card__label text-uppercase fw-semibold">Camiones Disponibles</span>
+        <span class="kpi-card__value" style="color: var(--trk-neutral-50)">{{
+          availableTrucks
+        }}</span>
+      </div>
     </div>
 
-    <div class="notification-panel">
-        <div class="panel p-3 shadow-lg">
-            <div class="d-flex align-items-center mb-2">
-                <span class="panel__badge me-2">🔔</span>
-                <h6 class="m-0 fw-bold text-white">Última Notificación</h6>
-            </div>
-            <p class="m-0" style="color: var(--trk-text-soft); font-size: 0.9rem;">
-                Aún no hay alertas recientes...
-            </p>
-        </div>
+    <div class="col-12 col-md-4">
+      <div class="kpi-card h-100 text-center">
+        <span class="kpi-card__label text-uppercase fw-semibold">Rutas Activas</span>
+        <span class="kpi-card__value" style="color: var(--trk-primary-soft)">{{
+          activeRoutes
+        }}</span>
+      </div>
     </div>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-12 col-md-6">
+      <button
+        type="button"
+        class="btn-action-primary w-100 py-4 fs-4 shadow-sm fw-bold"
+        routerLink="/pallet-assignment"
+        routerLinkActive="active"
+      >
+        📌 Asignar Tarima
+      </button>
+    </div>
+
+    <div class="col-12 col-md-6">
+      <button
+        type="button"
+        class="btn-action-secondary w-100 py-4 fs-4 shadow-sm fw-bold"
+        routerLink="/planner"
+        routerLinkActive="active"
+      >
+        🗺️ Ver Mapa
+      </button>
+    </div>
+  </div>
+
+  <div class="notification-panel">
+    <div class="panel p-3 shadow-lg">
+      <div class="d-flex align-items-center mb-2">
+        <span class="panel__badge me-2">🔔</span>
+        <h6 class="m-0 fw-bold text-white">Última Notificación</h6>
+      </div>
+      <p class="m-0" style="color: var(--trk-text-soft); font-size: 0.9rem">
+        Aún no hay alertas recientes...
+      </p>
+    </div>
+  </div>
 </div>
