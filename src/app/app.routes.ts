@@ -13,4 +13,9 @@ export const routes: Routes = [
         (m) => m.PalletAssignmentComponent,
       ),
   },
+  {
+    path: 'planner',
+    loadComponent: () =>
+      import('./features/planner/planner/planner').then((m) => m.PlannerComponent),
+  },
 ];
