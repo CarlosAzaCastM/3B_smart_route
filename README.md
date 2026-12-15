@@ -1,59 +1,74 @@
-# 3bApp
+<p align="center"><img src="public/logo.png" alt="3B Smart Route" width="120"></p>
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.3.
+# 3B Smart Route
 
-## Development server
+Aplicación web de logística para consultar tiendas, camiones disponibles, tarimas pendientes y rutas activas, con actualizaciones en tiempo real desde Supabase.
 
-To start a local development server, run:
+<p align="center">
+  <img src="https://img.shields.io/badge/Angular-21-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular 21">
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase">
+  <img src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap 5.3">
+  <img src="https://img.shields.io/badge/Google%20Maps-4285F4?style=flat-square&logo=googlemaps&logoColor=white" alt="Google Maps">
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest">
+</p>
 
-```bash
-ng serve
-```
+## Características principales
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Dashboard de logística** (`/dashboard`): vista principal cargada de forma diferida (*lazy loading*) con los datos operativos.
+- **Asignación de tarimas** (`/pallet-assignment`): módulo para trabajar con las tarimas (*pallets*) pendientes y su tienda destino.
+- **Planificador** (`/planner`): módulo de planificación de rutas.
+- **Datos en vivo desde Supabase**: tiendas, camiones con estado `DISPONIBLE`, tarimas con estado `PENDIENTE` y rutas activas con sus paradas, consultados mediante `@supabase/supabase-js`.
+- **Actualizaciones en tiempo real**: suscripciones a cambios en las tablas `pallets`, `trucks` y `routes`, y rastreo en vivo mediante la tabla `live_tracking` (Supabase Realtime).
+- **Mapa**: integración con la API de Google Maps JavaScript para representar ubicaciones.
 
-## Code scaffolding
+## Tech Stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Frontend:** Angular 21 (componentes *standalone* con carga diferida por ruta), TypeScript 5.9, Bootstrap 5.3 y RxJS.
+- **Backend / base de datos:** Supabase (PostgreSQL + Realtime), con las tablas `stores`, `trucks`, `pallets`, `routes`, `route_stops` y `live_tracking`.
+- **Mapas:** Google Maps JavaScript API.
+- **Pruebas:** Vitest (a través de Angular CLI).
 
-```bash
-ng generate component component-name
-```
+## Instalación y uso
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Requisitos: Node.js y npm (el proyecto usa `package-lock.json`).
 
 ```bash
-ng test
+# Instalar dependencias
+npm install
+
+# Servidor de desarrollo (http://localhost:4200/)
+npm start
+
+# Compilar para producción (salida en dist/)
+npm run build
+
+# Ejecutar pruebas unitarias
+npm test
 ```
 
-## Running end-to-end tests
+También puedes usar Angular CLI directamente (`ng serve`, `ng build`, `ng test`, `ng generate component <nombre>`).
 
-For end-to-end (e2e) testing, run:
+## Configuración
 
-```bash
-ng e2e
+La conexión a Supabase se define en `src/environments/environment.ts` (y `environment.development.ts` para desarrollo) con estas claves:
+
+- `supabaseUrl`
+- `supabaseKey`
+
+La clave de Google Maps se carga en `src/index.html`. Sustituye estos valores por los de tu propio proyecto antes de desplegar; no compartas claves privadas en el repositorio.
+
+## Estructura del proyecto
+
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+src/app/
+├── core/
+│   ├── models/      # Store, Truck, Pallet, Route
+│   └── services/    # LogisticsService (Supabase + Realtime)
+└── features/
+    ├── dashboard/
+    ├── fleet/
+    ├── pallet-assignment/
+    ├── planner/
+    └── tracking/
+```
